@@ -364,7 +364,58 @@
             class="form-message"
         ></div>
 
+<!-- =====================================================
+     APPLICATION CLOSED NOTICE
+===================================================== -->
 
+<div id="applicationClosedNotice" hidden
+     style="
+        background: #ffffff;
+        padding: 45px 30px;
+        margin-bottom: 30px;
+        border-radius: 12px;
+        text-align: center;
+        border-top: 5px solid #c9a227;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+     ">
+
+    <div style="
+        display: inline-block;
+        padding: 8px 18px;
+        background: #fbecec;
+        color: #8a2626;
+        border-radius: 30px;
+        font-weight: 800;
+        font-size: 13px;
+        margin-bottom: 20px;
+    ">
+        APPLICATIONS CLOSED
+    </div>
+
+    <h2 style="color: #071a2b;">
+        Thank You for Your Interest in AYLI
+    </h2>
+
+    <p style="line-height: 1.8; color: #555;">
+        Applications for
+        <strong id="closedCohortName">Cohort 13</strong>
+        officially closed on
+        <strong id="closedDate">November 30, 2026</strong>.
+    </p>
+
+    <p style="line-height: 1.8; color: #555;">
+        Please monitor your email and AYLI's official
+        communication channels for updates regarding
+        application review and enrollment.
+    </p>
+
+    <p>
+        For questions, please visit our
+        <a href="contact.html">Contact Page</a>.
+    </p>
+
+</div>
+        <div id="applicationFormArea">
         <form
             id="applicationForm"
             class="application-form"
@@ -1068,6 +1119,7 @@
 
 
         </form>
+            </div>
 
 
         <div class="application-footer-note">
@@ -1212,6 +1264,32 @@
 
 <script>
 
+    // =====================================================
+// AYLI APPLICATION MANAGEMENT SETTINGS
+// =====================================================
+
+const APPLICATION_SETTINGS = {
+
+    // Change to true when applications officially open.
+    isOpen: false,
+
+    // Current online application cohort.
+    currentCohort: "Cohort 13",
+
+    // Application opening date.
+    openingDate: "November 2, 2026",
+
+    // Application closing date.
+    closingDate: "November 30, 2026",
+
+    // Country-based registration fees.
+    fees: {
+        liberia: "LD 1,500",
+        gambia: "100 Dalasi (GMD)",
+        default: "USD 5"
+    }
+
+};
     const SUPABASE_URL =
         "https://jutxahzlecbbphgxlouy.supabase.co";
 
@@ -1374,7 +1452,10 @@
         .addEventListener(
             "submit",
             async function(event) {
-
+if (!APPLICATION_SETTINGS.isOpen) {
+    event.preventDefault();
+    return;
+}
                 event.preventDefault();
 
 
@@ -1820,7 +1901,52 @@ document.addEventListener("DOMContentLoaded", function () {
     updateLearningModeFields();
 
 });
-    initializeApplication();
+   // =====================================================
+// APPLICATION OPEN / CLOSED CONTROL
+// =====================================================
+
+function configureApplicationPage() {
+
+    const formArea =
+        document.getElementById("applicationFormArea");
+
+    const closedNotice =
+        document.getElementById("applicationClosedNotice");
+
+    const closedCohort =
+        document.getElementById("closedCohortName");
+
+    const closedDate =
+        document.getElementById("closedDate");
+
+    if (!formArea || !closedNotice) {
+        console.error("Application page controls not found.");
+        return;
+    }
+
+    if (APPLICATION_SETTINGS.isOpen) {
+
+        formArea.hidden = false;
+        closedNotice.hidden = true;
+
+        initializeApplication();
+
+    } else {
+
+        formArea.hidden = true;
+        closedNotice.hidden = false;
+
+        closedCohort.textContent =
+            APPLICATION_SETTINGS.currentCohort;
+
+        closedDate.textContent =
+            APPLICATION_SETTINGS.closingDate;
+
+    }
+
+}
+
+configureApplicationPage();
 
 </script>
 
