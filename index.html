@@ -1724,6 +1724,74 @@ document.addEventListener(
 
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("ayliSubscribeForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const nameInput = document.getElementById("subscriberName");
+        const emailInput = document.getElementById("subscriberEmail");
+        const consentInput = document.getElementById("subscriberConsent");
+        const message = document.getElementById("subscribeMessage");
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        const fullName = nameInput.value.trim();
+        const email = emailInput.value.trim().toLowerCase();
+
+        if (!consentInput.checked) {
+            message.textContent = "Please agree to receive AYLI updates.";
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Subscribing...";
+        message.textContent = "";
+
+        try {
+            const { data, error } = await homepageSupabase.functions.invoke(
+                "ayli-subscribe",
+                {
+                    body: {
+                        full_name: fullName,
+                        email: email,
+                        consent: true
+                    }
+                }
+            );
+
+            if (error) {
+                throw error;
+            }
+
+            if (data && data.success) {
+                message.textContent = data.message;
+                message.style.color = "#0b7a45";
+                form.reset();
+            } else {
+                throw new Error(
+                    data?.error || "Subscription could not be completed."
+                );
+            }
+
+        } catch (error) {
+            console.error("AYLI subscription error:", error);
+
+            message.textContent =
+                "Unable to subscribe right now. Please try again.";
+            message.style.color = "#c0392b";
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Subscribe to AYLI Updates";
+        }
+    });
+});
+</script>
+
 </body>
 
 </html>
