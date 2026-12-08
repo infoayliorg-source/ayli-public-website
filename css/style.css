@@ -8031,3 +8031,108 @@ footer p {
         padding: 25px 20px;
     }
 }
+
+
+/* =====================================================
+   AYLI ACADEMICS NAVIGATION DROPDOWN
+===================================================== */
+
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.nav-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    color: #273746;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 0;
+    white-space: nowrap;
+    transition: color .25s ease;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: "▾";
+    margin-left: 6px;
+    color: #b8892d;
+    font-size: 11px;
+}
+
+.nav-dropdown summary:hover {
+    color: #174c7a;
+}
+
+.nav-dropdown[open] summary {
+    color: #174c7a;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background: #ffffff;
+    border-top: 3px solid #d4a63a;
+    box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    border-radius: 0 0 5px 5px;
+    padding: 8px 0;
+    z-index: 2000;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 11px 18px !important;
+    color: #273746 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    white-space: normal !important;
+}
+
+.dropdown-menu a::after {
+    display: none;
+}
+
+.dropdown-menu a:hover {
+    background: #f4f7fa;
+    color: #174c7a !important;
+}
+
+/* MOBILE DROPDOWN */
+
+@media (max-width: 850px) {
+
+    .nav-dropdown {
+        display: block;
+        width: 100%;
+    }
+
+    .nav-dropdown summary {
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+    }
+
+    .dropdown-menu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        box-shadow: none;
+        border-top: 2px solid #d4a63a;
+        border-radius: 0;
+        margin-top: 5px;
+        padding-left: 12px;
+    }
+
+    .dropdown-menu a {
+        padding: 10px 12px !important;
+    }
+
+}
