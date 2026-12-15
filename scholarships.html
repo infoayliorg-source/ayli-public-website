@@ -147,7 +147,87 @@
             background: var(--scholarship-light);
             text-align: center;
         }
+#ceoScholarshipForm {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(18, 59, 112, 0.07);
+    text-align: left;
+}
 
+#ceoScholarshipForm h3 {
+    color: var(--scholarship-blue);
+    font-size: 20px;
+    margin: 30px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--scholarship-light);
+}
+
+#ceoScholarshipForm label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #344054;
+    font-weight: 600;
+}
+
+#ceoScholarshipForm input:not([type="checkbox"]),
+#ceoScholarshipForm select,
+#ceoScholarshipForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d0d7e2;
+    border-radius: 5px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+#ceoScholarshipForm textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+#ceoScholarshipForm input:focus,
+#ceoScholarshipForm select:focus,
+#ceoScholarshipForm textarea:focus {
+    outline: none;
+    border-color: var(--scholarship-blue);
+    box-shadow: 0 0 0 3px rgba(18, 59, 112, 0.1);
+}
+
+#ceoScholarshipForm .declaration {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+#ceoScholarshipForm button {
+    margin-top: 25px;
+    padding: 15px 28px;
+    background: var(--scholarship-blue);
+    color: #ffffff;
+    border: 1px solid var(--scholarship-gold);
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#ceoScholarshipForm button:hover {
+    background: var(--scholarship-gold);
+    color: var(--scholarship-blue);
+}
+
+@media (max-width: 600px) {
+    #ceoScholarshipForm {
+        padding: 22px 16px;
+    }
+}
         .application-status {
             display: inline-block;
             padding: 10px 20px;
