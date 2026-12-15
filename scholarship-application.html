@@ -1,1 +1,629 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CEO Scholarship Programme | Africa Youth Leadership Institute</title>
+
+    <meta name="description" content="Learn about the AYLI CEO Scholarship Programme, an initiative of the Office of the Chief Executive Officer of the Africa Youth Leadership Institute.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    
+    <style>
+        :root {
+            --scholarship-blue: #123b70;
+            --scholarship-gold: #c69b3c;
+            --scholarship-light: #f5f8fc;
+            --scholarship-text: #344054;
+        }
+
+        .scholarship-page {
+            color: var(--scholarship-text);
+            background: #fff;
+        }
+
+        .scholarship-hero {
+            background: linear-gradient(120deg, #f4f7fc, #ffffff);
+            padding: 85px 20px;
+            border-bottom: 3px solid var(--scholarship-gold);
+        }
+
+        .scholarship-hero-content {
+            max-width: 1050px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .scholarship-eyebrow {
+            color: var(--scholarship-gold);
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .scholarship-hero h1 {
+            color: var(--scholarship-blue);
+            font-size: clamp(34px, 5vw, 54px);
+            line-height: 1.15;
+            margin: 0 0 20px;
+        }
+
+        .scholarship-hero p {
+            max-width: 780px;
+            margin: 0 auto 18px;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .scholarship-office {
+            color: var(--scholarship-blue);
+            font-weight: 700;
+            margin-top: 25px;
+        }
+
+        .scholarship-section {
+            padding: 65px 20px;
+        }
+
+        .scholarship-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .scholarship-heading {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 35px;
+        }
+
+        .scholarship-heading .section-label {
+            color: var(--scholarship-gold);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .scholarship-heading h2 {
+            color: var(--scholarship-blue);
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .scholarship-heading p {
+            line-height: 1.8;
+        }
+
+        .scholarship-overview {
+            line-height: 1.9;
+            font-size: 16px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .scholarship-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .scholarship-card {
+            background: #fff;
+            border: 1px solid #e3eaf2;
+            border-top: 4px solid var(--scholarship-blue);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(18, 59, 112, 0.06);
+        }
+
+        .scholarship-card h3 {
+            color: var(--scholarship-blue);
+            font-size: 22px;
+            margin: 0 0 14px;
+        }
+
+        .scholarship-card p {
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .scholarship-list {
+            padding-left: 22px;
+            line-height: 2;
+        }
+
+        .scholarship-highlight {
+            background: var(--scholarship-light);
+            border-left: 4px solid var(--scholarship-gold);
+            padding: 25px;
+            margin-top: 30px;
+            line-height: 1.8;
+        }
+
+        .scholarship-application {
+            background: var(--scholarship-light);
+            text-align: center;
+        }
+#ceoScholarshipForm {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(18, 59, 112, 0.07);
+    text-align: left;
+}
+
+#ceoScholarshipForm h3 {
+    color: var(--scholarship-blue);
+    font-size: 20px;
+    margin: 30px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--scholarship-light);
+}
+
+#ceoScholarshipForm label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #344054;
+    font-weight: 600;
+}
+
+#ceoScholarshipForm input:not([type="checkbox"]),
+#ceoScholarshipForm select,
+#ceoScholarshipForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d0d7e2;
+    border-radius: 5px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+#ceoScholarshipForm textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+#ceoScholarshipForm input:focus,
+#ceoScholarshipForm select:focus,
+#ceoScholarshipForm textarea:focus {
+    outline: none;
+    border-color: var(--scholarship-blue);
+    box-shadow: 0 0 0 3px rgba(18, 59, 112, 0.1);
+}
+
+#ceoScholarshipForm .declaration {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+#ceoScholarshipForm button {
+    margin-top: 25px;
+    padding: 15px 28px;
+    background: var(--scholarship-blue);
+    color: #ffffff;
+    border: 1px solid var(--scholarship-gold);
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#ceoScholarshipForm button:hover {
+    background: var(--scholarship-gold);
+    color: var(--scholarship-blue);
+}
+
+@media (max-width: 600px) {
+    #ceoScholarshipForm {
+        padding: 22px 16px;
+    }
+}
+        .application-status {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: #fff3d8;
+            color: #805b12;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .scholarship-contact {
+            color: var(--scholarship-blue);
+            font-weight: 700;
+        }
+
+        @media (max-width: 700px) {
+            .scholarship-hero {
+                padding: 60px 18px;
+            }
+
+            .scholarship-section {
+                padding: 48px 18px;
+            }
+
+            .scholarship-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .scholarship-heading h2 {
+                font-size: 27px;
+            }
+
+            .scholarship-card {
+                padding: 24px;
+            }
+        }
+        .scholarship-hero-actions {
+    margin-top: 28px;
+    margin-bottom: 25px;
+}
+
+.scholarship-apply-btn {
+    display: inline-block;
+    background-color: #123b70;
+    color: #ffffff;
+    padding: 14px 30px;
+    border: 1px solid #c9a34a;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.scholarship-apply-btn:hover {
+    background-color: #c9a34a;
+    color: #123b70;
+}
+    </style>
+</head>
+
+<body class="scholarship-page">
+
+    <!-- AYLI WEBSITE HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="ayli-brand">
+                <img
+                    src="assets/logos/ayli-logo.png"
+                    alt="Africa Youth Leadership Institute Official Logo"
+                >
+
+                <div class="brand-text">
+                    <strong>AFRICA YOUTH</strong>
+                    <span>LEADERSHIP INSTITUTE</span>
+                </div>
+            </a>
+
+            <nav class="main-navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="leadership.html">Leadership</a>
+                <a href="programs.html">Programs</a>
+                <a href="scholarships.html" class="active">Scholarships</a>
+                <a href="library.html">Digital Library</a>
+
+                <details class="nav-dropdown">
+                    <summary>Academics</summary>
+                    <div class="dropdown-menu">
+                        <a href="academics.html">Academics Overview</a>
+                        <a href="academic-departments.html">Academic Departments</a>
+                        <a href="academic-calendar.html">Academic Calendar</a>
+                        <a href="academic-policies.html">Academic Policies</a>
+                        <a href="ayli-ips.html">AYLI Institute of Professional Studies</a>
+                        <a href="curriculum.html">Courses & Curriculum</a>
+                    </div>
+                </details>
+
+                <a href="cohorts.html">Cohorts</a>
+                <a href="honors.html">Honors</a>
+                <a href="chapters.html">Chapters</a>
+                <a href="alumni.html">Alumni</a>
+                <a href="news.html">News</a>
+                <a href="events.html">Events</a>
+                <a href="media.html">Photos & Media</a>
+                <a href="contact.html">Contact</a>
+                <a href="scholarship-application.html">Apply for Scholarship</a>
+
+                <a
+                    href="https://magnificent-mousse-2f255b.netlify.app/student-login.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="student-portal-link"
+                >🎓 Student Portal</a>
+            </nav>
+
+            <a href="apply.html" class="header-apply">Apply Now</a>
+
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                type="button"
+                aria-label="Open navigation menu"
+            >☰</button>
+
+        </div>
+    </header>
+
+    <main>
+      
+<!-- APPLICATION PORTAL -->
+<section
+    class="scholarship-section scholarship-application"
+    id="scholarship-application"
+>
+    <div class="scholarship-container">
+
+        <div class="scholarship-heading">
+            <p class="section-label">ONLINE APPLICATION</p>
+
+            <h2>CEO Scholarship Application Form</h2>
+
+            <p>
+                Complete the application form below to request
+                full or partial scholarship support from the
+                Office of the CEO.
+            </p>
+        </div>
+
+        <form id="ceoScholarshipForm">
+
+            <h3>1. Personal Information</h3>
+
+            <label>Full Name *</label>
+            <input type="text" name="full_name" required>
+
+            <label>Date of Birth</label>
+            <input type="date" name="date_of_birth">
+
+            <label>Nationality *</label>
+            <input type="text" name="nationality" required>
+
+            <label>Country of Residence *</label>
+            <input type="text" name="country_of_residence" required>
+
+            <label>Email Address *</label>
+            <input type="email" name="email" required>
+
+            <label>Phone Number *</label>
+            <input type="tel" name="phone" required>
+
+            <h3>2. Educational Background</h3>
+
+            <label>Highest Level of Education *</label>
+            <select name="highest_education" required>
+                <option value="">Select education level</option>
+                <option>Primary Education</option>
+                <option>Junior High School</option>
+                <option>Senior High School</option>
+                <option>High School Graduate</option>
+                <option>Undergraduate</option>
+                <option>University Graduate</option>
+                <option>Postgraduate</option>
+                <option>Other</option>
+            </select>
+
+            <label>Name of School or Institution</label>
+            <input type="text" name="institution">
+
+            <label>Current Educational Status</label>
+            <select name="educational_status">
+                <option value="">Select status</option>
+                <option>Currently Studying</option>
+                <option>Completed Studies</option>
+                <option>Not Currently Studying</option>
+            </select>
+
+            <h3>3. Scholarship Information</h3>
+
+            <label>AYLI Programme You Wish to Attend *</label>
+            <select name="ayli_programme" required>
+                <option value="">Select programme</option>
+                <option>AYLI Online Leadership Training</option>
+                <option>AYLI Institute of Professional Studies</option>
+                <option>Other AYLI Programme</option>
+            </select>
+
+            <label>Scholarship Type Requested *</label>
+            <select name="scholarship_type" required>
+                <option value="">Select scholarship type</option>
+                <option value="full">Full Scholarship</option>
+                <option value="partial">Partial Scholarship</option>
+            </select>
+
+            <h3>4. Leadership Experience</h3>
+
+            <label>Describe your leadership experience *</label>
+            <textarea name="leadership_experience"
+                rows="5" required></textarea>
+
+            <h3>5. Statement of Purpose</h3>
+
+            <label>Why should you be considered for this scholarship? *</label>
+            <textarea name="purpose_statement"
+                rows="6" required></textarea>
+
+            <h3>6. Financial Need</h3>
+
+            <label>Explain why you need financial assistance *</label>
+            <textarea name="financial_need"
+                rows="5" required></textarea>
+
+            <h3>7. Applicant Declaration</h3>
+
+            <label class="declaration">
+                <input type="checkbox"
+                    name="declaration_accepted"
+                    value="true"
+                    required>
+                I confirm that the information provided is accurate
+                and understand that submitting this application
+                does not guarantee a scholarship award.
+            </label>
+
+            <button type="submit" id="scholarshipSubmit">
+                Submit Scholarship Application
+            </button>
+
+            <p id="scholarshipMessage" role="status"></p>
+
+        </form>
+
+    </div>
+</section>
+
+
+    </main>
+
+    <!-- AYLI WEBSITE FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+                <img
+                    src="assets/logos/ayli-logo.png"
+                    alt="Africa Youth Leadership Institute Official Logo"
+                >
+
+                <h3>Africa Youth Leadership Institute</h3>
+
+                <p>
+                    Developing ethical, competent and transformational
+                    young leaders across Africa.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <a href="about.html">About</a>
+                <a href="leadership.html">Leadership</a>
+                <a href="programs.html">Programs</a>
+                <a href="scholarships.html">CEO Scholarship</a>
+                <a href="cohorts.html">Cohorts</a>
+                <a href="chapters.html">Chapters</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Community</h4>
+                <a href="alumni.html">Alumni</a>
+                <a href="news.html">News</a>
+                <a href="events.html">Events</a>
+                <a href="media.html">Photos & Media</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contact AYLI</h4>
+                <p>Monrovia, Liberia</p>
+                <a href="mailto:infoayli.org@gmail.com">
+                    infoayli.org@gmail.com
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>
+                    © 2026 Africa Youth Leadership Institute.
+                    All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("ceoScholarshipForm");
+    const message = document.getElementById("scholarshipMessage");
+    const submitButton = document.getElementById("scholarshipSubmit");
+
+    if (!form) return;
+
+    const SUPABASE_URL = "https://jutxahzlecbbphgxlouy.supabase.co";
+
+    // Replace this with your Supabase publishable key.
+    // Never use the service-role key here.
+    const SUPABASE_PUBLIC_KEY = "sb_publishable_3e7SrhjXjF6haRM7yWIv3A_XRj-nlYk";
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        data.declaration_accepted =
+            form.querySelector('[name="declaration_accepted"]').checked;
+
+        data.date_of_birth = data.date_of_birth || null;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+        message.textContent = "Please wait while your application is submitted.";
+
+        try {
+
+            const response = await fetch(
+                SUPABASE_URL + "/functions/v1/ceo-scholarship-application",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": SUPABASE_PUBLIC_KEY,
+                        "Authorization": "Bearer " + SUPABASE_PUBLIC_KEY
+                    },
+                    body: JSON.stringify(data)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Application submission failed.");
+            }
+
+            message.textContent =
+                "Application submitted successfully! Your reference number is: " +
+                result.application_reference;
+
+            form.reset();
+
+        } catch (error) {
+
+            message.textContent =
+                error.message || "Unable to submit your application. Please try again.";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Scholarship Application";
+
+        }
+
+    });
+
+});
+</script>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
