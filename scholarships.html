@@ -428,44 +428,132 @@
             </div>
         </section>
 
-        <!-- APPLICATION PORTAL -->
-        <section
-            class="scholarship-section scholarship-application"
-            id="scholarship-application"
-        >
-            <div class="scholarship-container">
+      
+<!-- APPLICATION PORTAL -->
+<section
+    class="scholarship-section scholarship-application"
+    id="scholarship-application"
+>
+    <div class="scholarship-container">
 
-                <div class="scholarship-heading">
-                    <p class="section-label">ONLINE APPLICATION</p>
-                    <h2>CEO Scholarship Application Portal</h2>
+        <div class="scholarship-heading">
+            <p class="section-label">ONLINE APPLICATION</p>
 
-                    <p>
-                        AYLI is preparing the online application system.
-                        Official application dates and instructions will
-                        be announced by the Office of the CEO.
-                    </p>
+            <h2>CEO Scholarship Application Form</h2>
 
-                    <div class="application-status">
-                        Application Portal: Not Yet Open
-                    </div>
+            <p>
+                Complete the application form below to request
+                full or partial scholarship support from the
+                Office of the CEO.
+            </p>
+        </div>
 
-                    <p>
-                        Please check this page for official updates.
-                        AYLI will announce when applications can be
-                        submitted.
-                    </p>
+        <form id="ceoScholarshipForm">
 
-                    <p class="scholarship-contact">
-                        For official inquiries:
-                        <br>
-                        <a href="mailto:infoayli.org@gmail.com">
-                            infoayli.org@gmail.com
-                        </a>
-                    </p>
-                </div>
+            <h3>1. Personal Information</h3>
 
-            </div>
-        </section>
+            <label>Full Name *</label>
+            <input type="text" name="full_name" required>
+
+            <label>Date of Birth</label>
+            <input type="date" name="date_of_birth">
+
+            <label>Nationality *</label>
+            <input type="text" name="nationality" required>
+
+            <label>Country of Residence *</label>
+            <input type="text" name="country_of_residence" required>
+
+            <label>Email Address *</label>
+            <input type="email" name="email" required>
+
+            <label>Phone Number *</label>
+            <input type="tel" name="phone" required>
+
+            <h3>2. Educational Background</h3>
+
+            <label>Highest Level of Education *</label>
+            <select name="highest_education" required>
+                <option value="">Select education level</option>
+                <option>Primary Education</option>
+                <option>Junior High School</option>
+                <option>Senior High School</option>
+                <option>High School Graduate</option>
+                <option>Undergraduate</option>
+                <option>University Graduate</option>
+                <option>Postgraduate</option>
+                <option>Other</option>
+            </select>
+
+            <label>Name of School or Institution</label>
+            <input type="text" name="institution">
+
+            <label>Current Educational Status</label>
+            <select name="educational_status">
+                <option value="">Select status</option>
+                <option>Currently Studying</option>
+                <option>Completed Studies</option>
+                <option>Not Currently Studying</option>
+            </select>
+
+            <h3>3. Scholarship Information</h3>
+
+            <label>AYLI Programme You Wish to Attend *</label>
+            <select name="ayli_programme" required>
+                <option value="">Select programme</option>
+                <option>AYLI Online Leadership Training</option>
+                <option>AYLI Institute of Professional Studies</option>
+                <option>Other AYLI Programme</option>
+            </select>
+
+            <label>Scholarship Type Requested *</label>
+            <select name="scholarship_type" required>
+                <option value="">Select scholarship type</option>
+                <option value="full">Full Scholarship</option>
+                <option value="partial">Partial Scholarship</option>
+            </select>
+
+            <h3>4. Leadership Experience</h3>
+
+            <label>Describe your leadership experience *</label>
+            <textarea name="leadership_experience"
+                rows="5" required></textarea>
+
+            <h3>5. Statement of Purpose</h3>
+
+            <label>Why should you be considered for this scholarship? *</label>
+            <textarea name="purpose_statement"
+                rows="6" required></textarea>
+
+            <h3>6. Financial Need</h3>
+
+            <label>Explain why you need financial assistance *</label>
+            <textarea name="financial_need"
+                rows="5" required></textarea>
+
+            <h3>7. Applicant Declaration</h3>
+
+            <label class="declaration">
+                <input type="checkbox"
+                    name="declaration_accepted"
+                    value="true"
+                    required>
+                I confirm that the information provided is accurate
+                and understand that submitting this application
+                does not guarantee a scholarship award.
+            </label>
+
+            <button type="submit" id="scholarshipSubmit">
+                Submit Scholarship Application
+            </button>
+
+            <p id="scholarshipMessage" role="status"></p>
+
+        </form>
+
+    </div>
+</section>
+
 
     </main>
 
@@ -525,6 +613,84 @@
             </div>
         </div>
     </footer>
+
+    
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("ceoScholarshipForm");
+    const message = document.getElementById("scholarshipMessage");
+    const submitButton = document.getElementById("scholarshipSubmit");
+
+    if (!form) return;
+
+    const SUPABASE_URL = "https://jutxahzlecbbphgxlouy.supabase.co";
+
+    // Replace this with your Supabase publishable key.
+    // Never use the service-role key here.
+    const SUPABASE_PUBLIC_KEY = "sb_publishable_3e7SrhjXjF6haRM7yWIv3A_XRj-nlYk";
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        data.declaration_accepted =
+            form.querySelector('[name="declaration_accepted"]').checked;
+
+        data.date_of_birth = data.date_of_birth || null;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+        message.textContent = "Please wait while your application is submitted.";
+
+        try {
+
+            const response = await fetch(
+                SUPABASE_URL + "/functions/v1/ceo-scholarship-application",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": SUPABASE_PUBLIC_KEY,
+                        "Authorization": "Bearer " + SUPABASE_PUBLIC_KEY
+                    },
+                    body: JSON.stringify(data)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Application submission failed.");
+            }
+
+            message.textContent =
+                "Application submitted successfully! Your reference number is: " +
+                result.application_reference;
+
+            form.reset();
+
+        } catch (error) {
+
+            message.textContent =
+                error.message || "Unable to submit your application. Please try again.";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Scholarship Application";
+
+        }
+
+    });
+
+});
+</script>
 
     <script src="js/app.js"></script>
 
