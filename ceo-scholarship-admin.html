@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEO Scholarship Administration | AYLI</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #263445;
+        }
+
+        .header {
+            background: #123b70;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        .header h2 { margin: 0; }
+        .header p { margin: 7px 0 0; color: #dce6f4; }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+            margin-bottom: 25px;
+        }
+
+        .login-panel {
+            max-width: 430px;
+            margin: 60px auto;
+        }
+
+        h2, h3 { color: #123b70; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0 17px;
+            border: 1px solid #d0d5dd;
+            border-radius: 5px;
+            font: inherit;
+        }
+
+        button {
+            background: #123b70;
+            color: white;
+            border: none;
+            padding: 12px 19px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover { background: #0b2b53; }
+
+        button.secondary {
+            background: #667085;
+        }
+
+        button.danger { background: #a83232; }
+
+        .hidden { display: none !important; }
+
+        .message {
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .error { color: #b42318; }
+        .success { color: #067647; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            border-radius: 9px;
+            padding: 22px;
+            border-left: 4px solid #c9a34a;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 27px;
+            color: #123b70;
+            margin-top: 8px;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #eaecf0;
+            font-size: 14px;
+        }
+
+        th { color: #123b70; background: #f8fafc; }
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #eef2f6;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .detail {
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            display: block;
+            color: #123b70;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .stats { grid-template-columns: 1fr 1fr; }
+            .detail-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2>AYLI | CEO Scholarship Administration</h2>
+    <p>Office of the Chief Executive Officer</p>
+</header>
+
+<main class="container">
+
+    <section id="loginPanel" class="panel login-panel">
+        <h2>Administrator Login</h2>
+        <p>Authorized AYLI scholarship administrators only.</p>
+
+        <form id="loginForm">
+            <label>Email Address</label>
+            <input type="email" id="email" required
+                autocomplete="username"
+                placeholder="Administrator email">
+
+            <label>Password</label>
+            <input type="password" id="password" required
+                autocomplete="current-password"
+                placeholder="Account password">
+
+            <button type="submit" id="loginButton">
+                Sign In
+            </button>
+
+            <div id="loginMessage" class="message"></div>
+        </form>
+    </section>
+
+    <section id="dashboard" class="hidden">
+
+        <div class="panel">
+            <h2>Scholarship Administration Dashboard</h2>
+            <p id="welcomeMessage"></p>
+            <button class="secondary" id="logoutButton">Sign Out</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">Total Applications<strong id="total">0</strong></div>
+            <div class="stat">Pending<strong id="pending">0</strong></div>
+            <div class="stat">Under Review<strong id="review">0</strong></div>
+            <div class="stat">Approved<strong id="approved">0</strong></div>
+        </div>
+
+        <div class="panel">
+            <h3>Application Records</h3>
+
+            <input type="search" id="search"
+                placeholder="Search name or application reference">
+
+            <select id="statusFilter">
+                <option value="">All Application Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="under_review">Under Review</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+            </select>
+
+            <p id="recordMessage" class="message"></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Applicant</th>
+                            <th>Programme</th>
+                            <th>Scholarship</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationRows"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <section id="applicationDetails" class="panel hidden">
+            <h3>Applicant Details</h3>
+            <div id="detailsContent" class="detail-grid"></div>
+
+            <h3>Review Application</h3>
+
+            <label>Application Status</label>
+            <select id="decision">
+                <option value="pending">Pending</option>
+                <option value="under_review">Under Review</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+            </select>
+
+            <label>Internal Review Notes</label>
+            <textarea id="reviewNotes" rows="5"
+                placeholder="Enter confidential review notes"></textarea>
+
+            <button id="saveReviewButton">Save Review Decision</button>
+            <button class="secondary" id="closeDetailsButton">Close</button>
+
+            <p id="reviewMessage" class="message"></p>
+        </section>
+
+    </section>
+
+</main>
+
+<script>
+const SUPABASE_URL =
+    "https://jutxahzlecbbphgxlouy.supabase.co";
+
+const SUPABASE_PUBLIC_KEY =
+    "sb_publishable_3e7SrhjXjF6haRM7yWIv3A_XRj-nlYk";
+
+const CEO_EMAIL = "infoayli.org@gmail.com";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLIC_KEY
+);
+
+let currentApplication = null;
+let applications = [];
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id, message, type = "error") {
+    $(id).textContent = message;
+    $(id).className = "message " + type;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+async function verifyAdministrator(user) {
+    if (!user || user.email !== CEO_EMAIL) {
+        await db.auth.signOut();
+        throw new Error("This account is not authorized for CEO scholarship administration.");
+    }
+
+    const { data, error } = await db
+        .from("ceo_scholarship_admins")
+        .select("user_id, role")
+        .eq("user_id", user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+
+    if (error || !data) {
+        await db.auth.signOut();
+        throw new Error("Administrator authorization could not be verified.");
+    }
+
+    return data;
+}
+
+async function login(event) {
+    event.preventDefault();
+
+    $("loginButton").disabled = true;
+    showMessage("loginMessage", "Signing in...", "success");
+
+    try {
+        const { data, error } = await db.auth.signInWithPassword({
+            email: $("email").value.trim(),
+            password: $("password").value
+        });
+
+        if (error) throw error;
+
+        await verifyAdministrator(data.user);
+        await openDashboard(data.user);
+
+    } catch (error) {
+        showMessage("loginMessage", error.message);
+    } finally {
+        $("loginButton").disabled = false;
+    }
+}
+
+async function openDashboard(user) {
+    $("loginPanel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+
+    $("welcomeMessage").textContent =
+        "Signed in as " + user.email;
+
+    await loadApplications();
+}
+
+async function loadApplications() {
+    $("recordMessage").textContent = "Loading applications...";
+
+    const { data, error } = await db
+        .from("ceo_scholarship_applications")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        showMessage("recordMessage", error.message);
+        return;
+    }
+
+    applications = data || [];
+    updateStatistics();
+    renderApplications();
+}
+
+function updateStatistics() {
+    $("total").textContent = applications.length;
+    $("pending").textContent =
+        applications.filter(a => a.status === "pending").length;
+    $("review").textContent =
+        applications.filter(a => a.status === "under_review").length;
+    $("approved").textContent =
+        applications.filter(a => a.status === "approved").length;
+}
+
+function renderApplications() {
+    const search = $("search").value.toLowerCase();
+    const filter = $("statusFilter").value;
+
+    const records = applications.filter(a => {
+        const matchesSearch =
+            (a.full_name || "").toLowerCase().includes(search) ||
+            (a.application_reference || "").toLowerCase().includes(search);
+
+        return matchesSearch &&
+            (!filter || a.status === filter);
+    });
+
+    $("applicationRows").innerHTML = records.map(a => `
+        <tr>
+            <td>${escapeHTML(a.application_reference)}</td>
+            <td>${escapeHTML(a.full_name)}</td>
+            <td>${escapeHTML(a.ayli_programme)}</td>
+            <td>${escapeHTML(a.scholarship_type)}</td>
+            <td><span class="status">${escapeHTML(a.status)}</span></td>
+            <td>
+                <button type="button"
+                    data-application-id="${escapeHTML(a.id)}">
+                    View
+                </button>
+            </td>
+        </tr>
+    `).join("");
+
+    $("recordMessage").textContent =
+        records.length + " application(s) found.";
+
+    $("applicationRows")
+        .querySelectorAll("button[data-application-id]")
+        .forEach(button => {
+            button.addEventListener("click", () => {
+                const record = applications.find(
+                    a => a.id === button.dataset.applicationId
+                );
+                if (record) showApplication(record);
+            });
+        });
+}
+
+function showApplication(a) {
+    currentApplication = a;
+
+    const fields = {
+        "Reference": a.application_reference,
+        "Full Name": a.full_name,
+        "Date of Birth": a.date_of_birth,
+        "Nationality": a.nationality,
+        "Country of Residence": a.country_of_residence,
+        "Email": a.email,
+        "Phone": a.phone,
+        "Highest Education": a.highest_education,
+        "Institution": a.institution,
+        "Educational Status": a.educational_status,
+        "AYLI Programme": a.ayli_programme,
+        "Scholarship Type": a.scholarship_type,
+        "Leadership Experience": a.leadership_experience,
+        "Purpose Statement": a.purpose_statement,
+        "Financial Need": a.financial_need,
+        "Declaration Accepted": a.declaration_accepted ? "Yes" : "No",
+        "Submitted": a.created_at
+            ? new Date(a.created_at).toLocaleString()
+            : ""
+    };
+
+    $("detailsContent").innerHTML = Object.entries(fields).map(
+        ([label, value]) => `
+            <div class="detail">
+                <strong>${escapeHTML(label)}</strong>
+                ${escapeHTML(value)}
+            </div>
+        `
+    ).join("");
+
+    $("decision").value = a.status;
+    $("reviewNotes").value = a.review_notes || "";
+    $("reviewMessage").textContent = "";
+
+    $("applicationDetails").classList.remove("hidden");
+    $("applicationDetails").scrollIntoView({ behavior: "smooth" });
+}
+
+async function saveReview() {
+    if (!currentApplication) return;
+
+    $("saveReviewButton").disabled = true;
+    showMessage("reviewMessage", "Saving review...", "success");
+
+    try {
+        const { data: { user }, error: authError } =
+            await db.auth.getUser();
+
+        if (authError || !user) {
+            throw new Error("Please sign in again.");
+        }
+
+        await verifyAdministrator(user);
+
+        const { error } = await db
+            .from("ceo_scholarship_applications")
+            .update({
+                status: $("decision").value,
+                review_notes: $("reviewNotes").value.trim(),
+                reviewed_by: user.email,
+                reviewed_at: new Date().toISOString()
+            })
+            .eq("id", currentApplication.id);
+
+        if (error) throw error;
+
+        showMessage(
+            "reviewMessage",
+            "Review decision saved successfully.",
+            "success"
+        );
+
+        await loadApplications();
+
+    } catch (error) {
+        showMessage("reviewMessage", error.message);
+    } finally {
+        $("saveReviewButton").disabled = false;
+    }
+}
+
+async function logout() {
+    await db.auth.signOut();
+    currentApplication = null;
+    applications = [];
+
+    $("dashboard").classList.add("hidden");
+    $("loginPanel").classList.remove("hidden");
+    $("password").value = "";
+    $("applicationDetails").classList.add("hidden");
+}
+
+async function initialize() {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) {
+        showMessage("loginMessage", error.message);
+        return;
+    }
+
+    if (data.session) {
+        try {
+            await verifyAdministrator(data.session.user);
+            await openDashboard(data.session.user);
+        } catch (error) {
+            showMessage("loginMessage", error.message);
+        }
+    }
+}
+
+$("loginForm").addEventListener("submit", login);
+$("logoutButton").addEventListener("click", logout);
+$("search").addEventListener("input", renderApplications);
+$("statusFilter").addEventListener("change", renderApplications);
+$("saveReviewButton").addEventListener("click", saveReview);
+$("closeDetailsButton").addEventListener("click", () => {
+    $("applicationDetails").classList.add("hidden");
+});
+
+initialize();
+</script>
+
+</body>
+</html>
